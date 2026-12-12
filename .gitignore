@@ -1,15 +1,18 @@
 # macOS system files
 .DS_Store
 
-# Python cache
+# Python cache & tests
 __pycache__/
 *.pyc
+.pytest_cache/
+*.egg-info/
 
 # Jupyter notebook autosaves
 .ipynb_checkpoints/
 
 # Virtual environments
 venv/
+.venv/
 .env/
 
 # VS Code settings (optional)
@@ -21,4 +24,3 @@ venv/
 
 # Photo directories
 Pictures/
-

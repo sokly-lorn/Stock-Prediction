@@ -1,6 +1,6 @@
 # Stock Movement Prediction — Concept Guide
 
-This document explains the theory, mathematics, and methodology behind every model used in `stock_prediction.ipynb`. It is meant to be read alongside the notebook, replacing the inline comments that were removed from the code.
+This document explains the theory, mathematics, and methodology behind every model used in `stock_prediction.ipynb`. It is meant to be read alongside the notebook.
 
 ---
 
@@ -20,7 +20,7 @@ This document explains the theory, mathematics, and methodology behind every mod
 
 ## 1. Problem Definition
 
-The task is **binary classification**: given the last 30 days of AAPL data, predict whether tomorrow's closing price will be higher than today's.
+The task is **binary classification**: given the last 30 days plus technical indicators (daily returns, 5-day moving average, and 5-day volatility) of AAPL data, predict whether tomorrow's closing price will be higher than today's.
 
 ```
 Target y = 1  if Close(t+1) > Close(t)   → "Up"
@@ -89,7 +89,7 @@ y_train, y_test = y[:split_idx], y[split_idx:]
 
 This preserves temporal order: the model trains on the first 80% of dates and is evaluated on the most recent 20% — exactly as it would be deployed in practice.
 
-**The scaler is fitted only on training data**, then applied to the test set using the training statistics. Fitting on test data would constitute leakage because it would incorporate future distributional information into the preprocessing step.
+**The scaler is fitted only on training data**, then applied to the test set using the training statistics. Fitting on **test data** would constitute leakage because it would incorporate future distributional information into the preprocessing step.
 
 ---
 
